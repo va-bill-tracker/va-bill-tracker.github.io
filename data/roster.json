@@ -1,0 +1,1600 @@
+[
+{
+"id": "H0219",
+"party": "Democrat",
+"district": 1,
+"all": [],
+"part": [
+"Arlington County"
+]
+},
+{
+"id": "H0375",
+"party": "Democrat",
+"district": 2,
+"all": [],
+"part": [
+"Arlington County"
+]
+},
+{
+"id": "H0239",
+"party": "Democrat",
+"district": 3,
+"all": [],
+"part": [
+"Arlington County",
+"Alexandria"
+]
+},
+{
+"id": "H0208",
+"party": "Democrat",
+"district": 4,
+"all": [],
+"part": [
+"Fairfax County",
+"Alexandria"
+]
+},
+{
+"id": "H0406",
+"party": "Democrat",
+"district": 5,
+"all": [],
+"part": [
+"Alexandria"
+]
+},
+{
+"id": "H0269",
+"party": "Democrat",
+"district": 6,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0370",
+"party": "Democrat",
+"district": 7,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0344",
+"party": "Democrat",
+"district": 8,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0294",
+"party": "Democrat",
+"district": 9,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0317",
+"party": "Democrat",
+"district": 10,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0403",
+"party": "Democrat",
+"district": 11,
+"all": [],
+"part": [
+"Fairfax County",
+"City of Fairfax"
+]
+},
+{
+"id": "H0351",
+"party": "Democrat",
+"district": 12,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0264",
+"party": "Democrat",
+"district": 13,
+"all": [
+"Falls Church"
+],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0108",
+"party": "Democrat",
+"district": 14,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0355",
+"party": "Democrat",
+"district": 15,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0281",
+"party": "Democrat",
+"district": 16,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0405",
+"party": "Democrat",
+"district": 17,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0305",
+"party": "Democrat",
+"district": 18,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "H0365",
+"party": "Democrat",
+"district": 19,
+"all": [],
+"part": [
+"Fairfax County",
+"Prince William County"
+]
+},
+{
+"id": "H0408",
+"party": "Democrat",
+"district": 20,
+"all": [
+"Manassas",
+"Manassas Park"
+],
+"part": [
+"Prince William County"
+]
+},
+{
+"id": "H0382",
+"party": "Democrat",
+"district": 21,
+"all": [],
+"part": [
+"Prince William County"
+]
+},
+{
+"id": "H0297",
+"party": "Democrat",
+"district": 22,
+"all": [],
+"part": [
+"Prince William County"
+]
+},
+{
+"id": "H0404",
+"party": "Democrat",
+"district": 23,
+"all": [],
+"part": [
+"Prince William County",
+"Stafford County"
+]
+},
+{
+"id": "H0227",
+"party": "Democrat",
+"district": 24,
+"all": [],
+"part": [
+"Prince William County"
+]
+},
+{
+"id": "H0343",
+"party": "Democrat",
+"district": 25,
+"all": [],
+"part": [
+"Prince William County"
+]
+},
+{
+"id": "H0385",
+"party": "Democrat",
+"district": 26,
+"all": [],
+"part": [
+"Loudoun County"
+]
+},
+{
+"id": "H0380",
+"party": "Democrat",
+"district": 27,
+"all": [],
+"part": [
+"Loudoun County"
+]
+},
+{
+"id": "H0301",
+"party": "Democrat",
+"district": 28,
+"all": [],
+"part": [
+"Loudoun County"
+]
+},
+{
+"id": "H0374",
+"party": "Democrat",
+"district": 29,
+"all": [],
+"part": [
+"Loudoun County"
+]
+},
+{
+"id": "H0395",
+"party": "Democrat",
+"district": 30,
+"all": [],
+"part": [
+"Loudoun County",
+"Fauquier County"
+]
+},
+{
+"id": "H0377",
+"party": "Republican",
+"district": 31,
+"all": [
+"Clarke County"
+],
+"part": [
+"Frederick County",
+"Warren County"
+]
+},
+{
+"id": "H0329",
+"party": "Republican",
+"district": 32,
+"all": [
+"Winchester"
+],
+"part": [
+"Frederick County"
+]
+},
+{
+"id": "H0398",
+"party": "Republican",
+"district": 33,
+"all": [
+"Page County",
+"Shenandoah County"
+],
+"part": [
+"Rockingham County",
+"Warren County"
+]
+},
+{
+"id": "H0231",
+"party": "Republican",
+"district": 34,
+"all": [
+"Harrisonburg"
+],
+"part": [
+"Rockingham County"
+]
+},
+{
+"id": "H0321",
+"party": "Republican",
+"district": 35,
+"all": [
+"Bath County",
+"Highland County"
+],
+"part": [
+"Augusta County",
+"Rockingham County"
+]
+},
+{
+"id": "H0350",
+"party": "Republican",
+"district": 36,
+"all": [
+"Staunton",
+"Waynesboro"
+],
+"part": [
+"Augusta County",
+"Rockbridge County"
+]
+},
+{
+"id": "H0253",
+"party": "Republican",
+"district": 37,
+"all": [
+"Alleghany County",
+"Botetourt County",
+"Craig County",
+"Buena Vista",
+"Covington",
+"Lexington"
+],
+"part": [
+"Rockbridge County"
+]
+},
+{
+"id": "H0266",
+"party": "Democrat",
+"district": 38,
+"all": [],
+"part": [
+"City of Roanoke"
+]
+},
+{
+"id": "H0357",
+"party": "Republican",
+"district": 39,
+"all": [
+"Franklin County"
+],
+"part": [
+"Roanoke County"
+]
+},
+{
+"id": "H0308",
+"party": "Republican",
+"district": 40,
+"all": [
+"Salem"
+],
+"part": [
+"Roanoke County",
+"City of Roanoke"
+]
+},
+{
+"id": "H0393",
+"party": "Democrat",
+"district": 41,
+"all": [],
+"part": [
+"Montgomery County",
+"Roanoke County"
+]
+},
+{
+"id": "H0333",
+"party": "Republican",
+"district": 42,
+"all": [
+"Giles County",
+"Radford"
+],
+"part": [
+"Montgomery County",
+"Pulaski County"
+]
+},
+{
+"id": "H0224",
+"party": "Republican",
+"district": 43,
+"all": [
+"Bland County",
+"Buchanan County",
+"Tazewell County"
+],
+"part": [
+"Dickenson County",
+"Russell County"
+]
+},
+{
+"id": "H0242",
+"party": "Republican",
+"district": 44,
+"all": [
+"Washington County",
+"Bristol"
+],
+"part": [
+"Russell County"
+]
+},
+{
+"id": "H0056",
+"party": "Republican",
+"district": 45,
+"all": [
+"Lee County",
+"Scott County",
+"Wise County",
+"Norton"
+],
+"part": [
+"Dickenson County"
+]
+},
+{
+"id": "H0390",
+"party": "Republican",
+"district": 46,
+"all": [
+"Grayson County",
+"Smyth County",
+"Wythe County"
+],
+"part": [
+"Pulaski County"
+]
+},
+{
+"id": "H0348",
+"party": "Republican",
+"district": 47,
+"all": [
+"Carroll County",
+"Floyd County",
+"Patrick County",
+"Galax"
+],
+"part": [
+"Henry County"
+]
+},
+{
+"id": "H0384",
+"party": "Republican",
+"district": 48,
+"all": [
+"Martinsville"
+],
+"part": [
+"Henry County",
+"Pittsylvania County"
+]
+},
+{
+"id": "H0401",
+"party": "Republican",
+"district": 49,
+"all": [
+"Danville"
+],
+"part": [
+"Halifax County",
+"Pittsylvania County"
+]
+},
+{
+"id": "H0136",
+"party": "Republican",
+"district": 50,
+"all": [
+"Charlotte County",
+"Lunenburg County",
+"Mecklenburg County"
+],
+"part": [
+"Halifax County",
+"Prince Edward County"
+]
+},
+{
+"id": "H0383",
+"party": "Republican",
+"district": 51,
+"all": [],
+"part": [
+"Bedford County",
+"Campbell County",
+"Pittsylvania County"
+]
+},
+{
+"id": "H0325",
+"party": "Republican",
+"district": 52,
+"all": [
+"Lynchburg"
+],
+"part": [
+"Campbell County"
+]
+},
+{
+"id": "H0364",
+"party": "Republican",
+"district": 53,
+"all": [
+"Amherst County"
+],
+"part": [
+"Bedford County",
+"Nelson County"
+]
+},
+{
+"id": "H0354",
+"party": "Democrat",
+"district": 54,
+"all": [
+"Charlottesville"
+],
+"part": [
+"Albemarle County"
+]
+},
+{
+"id": "H0371",
+"party": "Democrat",
+"district": 55,
+"all": [],
+"part": [
+"Albemarle County",
+"Louisa County",
+"Nelson County"
+]
+},
+{
+"id": "H0362",
+"party": "Republican",
+"district": 56,
+"all": [
+"Appomattox County",
+"Buckingham County",
+"Cumberland County",
+"Fluvanna County"
+],
+"part": [
+"Goochland County",
+"Prince Edward County"
+]
+},
+{
+"id": "H0397",
+"party": "Democrat",
+"district": 57,
+"all": [],
+"part": [
+"Goochland County",
+"Henrico County"
+]
+},
+{
+"id": "H0327",
+"party": "Democrat",
+"district": 58,
+"all": [],
+"part": [
+"Henrico County"
+]
+},
+{
+"id": "H0259",
+"party": "Republican",
+"district": 59,
+"all": [],
+"part": [
+"Hanover County",
+"Henrico County",
+"Louisa County"
+]
+},
+{
+"id": "H0328",
+"party": "Republican",
+"district": 60,
+"all": [],
+"part": [
+"Hanover County",
+"New Kent County"
+]
+},
+{
+"id": "H0247",
+"party": "Republican",
+"district": 61,
+"all": [
+"Rappahannock County"
+],
+"part": [
+"Culpeper County",
+"Fauquier County"
+]
+},
+{
+"id": "H0394",
+"party": "Republican",
+"district": 62,
+"all": [
+"Greene County",
+"Madison County",
+"Orange County"
+],
+"part": [
+"Culpeper County"
+]
+},
+{
+"id": "H0342",
+"party": "Republican",
+"district": 63,
+"all": [],
+"part": [
+"Orange County",
+"Spotsylvania County"
+]
+},
+{
+"id": "H0388",
+"party": "Democrat",
+"district": 64,
+"all": [],
+"part": [
+"Stafford County"
+]
+},
+{
+"id": "H0314",
+"party": "Democrat",
+"district": 65,
+"all": [
+"Fredericksburg"
+],
+"part": [
+"Spotsylvania County",
+"Stafford County"
+]
+},
+{
+"id": "H0389",
+"party": "Democrat",
+"district": 66,
+"all": [],
+"part": [
+"Caroline County",
+"Spotsylvania County"
+]
+},
+{
+"id": "H0369",
+"party": "Republican",
+"district": 67,
+"all": [
+"King George County",
+"Lancaster County",
+"Northumberland County",
+"Richmond County",
+"Westmoreland County"
+],
+"part": [
+"Caroline County"
+]
+},
+{
+"id": "H0238",
+"party": "Republican",
+"district": 68,
+"all": [
+"Essex County",
+"King and Queen County",
+"King William County",
+"Mathews County",
+"Middlesex County"
+],
+"part": [
+"Gloucester County"
+]
+},
+{
+"id": "H0392",
+"party": "Democrat",
+"district": 69,
+"all": [],
+"part": [
+"Gloucester County",
+"James City County",
+"York County",
+"Newport News"
+]
+},
+{
+"id": "H0323",
+"party": "Democrat",
+"district": 70,
+"all": [],
+"part": [
+"Newport News"
+]
+},
+{
+"id": "H0386",
+"party": "Democrat",
+"district": 71,
+"all": [
+"Williamsburg"
+],
+"part": [
+"James City County",
+"New Kent County"
+]
+},
+{
+"id": "H0124",
+"party": "Republican",
+"district": 72,
+"all": [
+"Amelia County",
+"Nottoway County",
+"Powhatan County"
+],
+"part": [
+"Chesterfield County"
+]
+},
+{
+"id": "H0396",
+"party": "Democrat",
+"district": 73,
+"all": [],
+"part": [
+"Chesterfield County"
+]
+},
+{
+"id": "H0335",
+"party": "Republican",
+"district": 74,
+"all": [
+"Colonial Heights"
+],
+"part": [
+"Chesterfield County"
+]
+},
+{
+"id": "H0391",
+"party": "Democrat",
+"district": 75,
+"all": [
+"Hopewell"
+],
+"part": [
+"Chesterfield County",
+"Prince George County"
+]
+},
+{
+"id": "H0361",
+"party": "Democrat",
+"district": 76,
+"all": [],
+"part": [
+"Chesterfield County"
+]
+},
+{
+"id": "H0402",
+"party": "Democrat",
+"district": 77,
+"all": [],
+"part": [
+"Chesterfield County",
+"City of Richmond"
+]
+},
+{
+"id": "H0212",
+"party": "Democrat",
+"district": 78,
+"all": [],
+"part": [
+"City of Richmond"
+]
+},
+{
+"id": "H0356",
+"party": "Democrat",
+"district": 79,
+"all": [],
+"part": [
+"City of Richmond"
+]
+},
+{
+"id": "H0372",
+"party": "Democrat",
+"district": 80,
+"all": [],
+"part": [
+"Henrico County"
+]
+},
+{
+"id": "H0207",
+"party": "Democrat",
+"district": 81,
+"all": [
+"Charles City County"
+],
+"part": [
+"Chesterfield County",
+"Henrico County"
+]
+},
+{
+"id": "H0399",
+"party": "Democrat",
+"district": 82,
+"all": [
+"Surry County",
+"Petersburg"
+],
+"part": [
+"Dinwiddie County",
+"Prince George County"
+]
+},
+{
+"id": "H0347",
+"party": "Republican",
+"district": 83,
+"all": [
+"Brunswick County",
+"Greensville County",
+"Southampton County",
+"Sussex County",
+"Emporia"
+],
+"part": [
+"Dinwiddie County",
+"Isle of Wight County"
+]
+},
+{
+"id": "H0336",
+"party": "Democrat",
+"district": 84,
+"all": [
+"City of Franklin"
+],
+"part": [
+"Isle of Wight County",
+"Suffolk"
+]
+},
+{
+"id": "H0284",
+"party": "Democrat",
+"district": 85,
+"all": [],
+"part": [
+"Newport News"
+]
+},
+{
+"id": "H0400",
+"party": "Democrat",
+"district": 86,
+"all": [
+"Poquoson"
+],
+"part": [
+"York County",
+"Hampton"
+]
+},
+{
+"id": "H0173",
+"party": "Democrat",
+"district": 87,
+"all": [],
+"part": [
+"Hampton"
+]
+},
+{
+"id": "H0322",
+"party": "Democrat",
+"district": 88,
+"all": [],
+"part": [
+"Portsmouth"
+]
+},
+{
+"id": "H0387",
+"party": "Democrat",
+"district": 89,
+"all": [],
+"part": [
+"Chesapeake",
+"Suffolk"
+]
+},
+{
+"id": "H0262",
+"party": "Republican",
+"district": 90,
+"all": [],
+"part": [
+"Chesapeake"
+]
+},
+{
+"id": "H0285",
+"party": "Democrat",
+"district": 91,
+"all": [],
+"part": [
+"Chesapeake",
+"Portsmouth"
+]
+},
+{
+"id": "H0353",
+"party": "Democrat",
+"district": 92,
+"all": [],
+"part": [
+"Chesapeake",
+"Norfolk"
+]
+},
+{
+"id": "H0349",
+"party": "Democrat",
+"district": 93,
+"all": [],
+"part": [
+"Norfolk"
+]
+},
+{
+"id": "H0366",
+"party": "Democrat",
+"district": 94,
+"all": [],
+"part": [
+"Norfolk"
+]
+},
+{
+"id": "H0311",
+"party": "Democrat",
+"district": 95,
+"all": [],
+"part": [
+"Norfolk",
+"Virginia Beach"
+]
+},
+{
+"id": "H0295",
+"party": "Democrat",
+"district": 96,
+"all": [],
+"part": [
+"Virginia Beach"
+]
+},
+{
+"id": "H0360",
+"party": "Democrat",
+"district": 97,
+"all": [],
+"part": [
+"Virginia Beach"
+]
+},
+{
+"id": "H0407",
+"party": "Republican",
+"district": 98,
+"all": [],
+"part": [
+"Virginia Beach"
+]
+},
+{
+"id": "H0345",
+"party": "Republican",
+"district": 99,
+"all": [],
+"part": [
+"Virginia Beach"
+]
+},
+{
+"id": "H0267",
+"party": "Republican",
+"district": 100,
+"all": [
+"Accomack County",
+"Northampton County"
+],
+"part": [
+"Virginia Beach"
+]
+},
+{
+"id": "S0121",
+"party": "Republican",
+"district": 1,
+"all": [
+"Clarke County",
+"Frederick County",
+"Shenandoah County",
+"Warren County",
+"Winchester"
+],
+"part": []
+},
+{
+"id": "S0068",
+"party": "Republican",
+"district": 2,
+"all": [
+"Bath County",
+"Highland County",
+"Page County",
+"Rockingham County",
+"Harrisonburg"
+],
+"part": [
+"Augusta County"
+]
+},
+{
+"id": "S0122",
+"party": "Republican",
+"district": 3,
+"all": [
+"Alleghany County",
+"Botetourt County",
+"Craig County",
+"Rockbridge County",
+"Buena Vista",
+"Covington",
+"Lexington",
+"Staunton",
+"Waynesboro"
+],
+"part": [
+"Augusta County",
+"Bedford County",
+"Roanoke County"
+]
+},
+{
+"id": "S0101",
+"party": "Republican",
+"district": 4,
+"all": [
+"City of Roanoke",
+"Salem"
+],
+"part": [
+"Montgomery County",
+"Roanoke County"
+]
+},
+{
+"id": "S0112",
+"party": "Republican",
+"district": 5,
+"all": [
+"Bland County",
+"Giles County",
+"Pulaski County",
+"Smyth County",
+"Tazewell County",
+"Radford"
+],
+"part": [
+"Montgomery County",
+"Wythe County"
+]
+},
+{
+"id": "S0111",
+"party": "Republican",
+"district": 6,
+"all": [
+"Buchanan County",
+"Dickenson County",
+"Lee County",
+"Russell County",
+"Scott County",
+"Washington County",
+"Wise County",
+"Bristol",
+"Norton"
+],
+"part": []
+},
+{
+"id": "S0082",
+"party": "Republican",
+"district": 7,
+"all": [
+"Carroll County",
+"Floyd County",
+"Franklin County",
+"Grayson County",
+"Henry County",
+"Patrick County",
+"Martinsville",
+"Galax"
+],
+"part": [
+"Wythe County"
+]
+},
+{
+"id": "S0105",
+"party": "Republican",
+"district": 8,
+"all": [
+"Campbell County",
+"Lynchburg"
+],
+"part": [
+"Bedford County"
+]
+},
+{
+"id": "S0131",
+"party": "Republican",
+"district": 9,
+"all": [
+"Charlotte County",
+"Halifax County",
+"Lunenburg County",
+"Mecklenburg County",
+"Nottoway County",
+"Pittsylvania County",
+"Danville"
+],
+"part": [
+"Prince Edward County"
+]
+},
+{
+"id": "S0132",
+"party": "Republican",
+"district": 10,
+"all": [
+"Amelia County",
+"Appomattox County",
+"Buckingham County",
+"Cumberland County",
+"Fluvanna County",
+"Goochland County",
+"Powhatan County"
+],
+"part": [
+"Hanover County",
+"Louisa County",
+"Prince Edward County"
+]
+},
+{
+"id": "S0062",
+"party": "Democrat",
+"district": 11,
+"all": [
+"Albemarle County",
+"Amherst County",
+"Nelson County",
+"Charlottesville"
+],
+"part": [
+"Louisa County"
+]
+},
+{
+"id": "S0099",
+"party": "Republican",
+"district": 12,
+"all": [
+"Colonial Heights"
+],
+"part": [
+"Chesterfield County"
+]
+},
+{
+"id": "S0115",
+"party": "Democrat",
+"district": 13,
+"all": [
+"Charles City County",
+"Prince George County",
+"Surry County",
+"Sussex County",
+"Hopewell",
+"Petersburg"
+],
+"part": [
+"Dinwiddie County",
+"Henrico County"
+]
+},
+{
+"id": "S0114",
+"party": "Democrat",
+"district": 14,
+"all": [],
+"part": [
+"Henrico County",
+"City of Richmond"
+]
+},
+{
+"id": "S0134",
+"party": "Democrat",
+"district": 15,
+"all": [],
+"part": [
+"Chesterfield County",
+"City of Richmond"
+]
+},
+{
+"id": "S0129",
+"party": "Democrat",
+"district": 16,
+"all": [],
+"part": [
+"Henrico County"
+]
+},
+{
+"id": "S0116",
+"party": "Republican",
+"district": 17,
+"all": [
+"Brunswick County",
+"Greensville County",
+"Isle of Wight County",
+"Southampton County",
+"Emporia",
+"City of Franklin",
+"Suffolk"
+],
+"part": [
+"Dinwiddie County",
+"Chesapeake",
+"Portsmouth"
+]
+},
+{
+"id": "S0019",
+"party": "Democrat",
+"district": 18,
+"all": [],
+"part": [
+"Chesapeake",
+"Portsmouth"
+]
+},
+{
+"id": "S0118",
+"party": "Republican",
+"district": 19,
+"all": [],
+"part": [
+"Chesapeake",
+"Virginia Beach"
+]
+},
+{
+"id": "S0096",
+"party": "Republican",
+"district": 20,
+"all": [
+"Accomack County",
+"Northampton County"
+],
+"part": [
+"Norfolk",
+"Virginia Beach"
+]
+},
+{
+"id": "S0130",
+"party": "Democrat",
+"district": 21,
+"all": [],
+"part": [
+"Norfolk"
+]
+},
+{
+"id": "S0113",
+"party": "Democrat",
+"district": 22,
+"all": [],
+"part": [
+"Virginia Beach"
+]
+},
+{
+"id": "S0067",
+"party": "Democrat",
+"district": 23,
+"all": [
+"Hampton"
+],
+"part": [
+"Newport News"
+]
+},
+{
+"id": "S0119",
+"party": "Republican",
+"district": 24,
+"all": [
+"York County",
+"Poquoson",
+"Williamsburg"
+],
+"part": [
+"James City County",
+"Newport News"
+]
+},
+{
+"id": "S0078",
+"party": "Republican",
+"district": 25,
+"all": [
+"Caroline County",
+"Essex County",
+"King George County",
+"King William County",
+"Lancaster County",
+"Middlesex County",
+"Northumberland County",
+"Richmond County",
+"Westmoreland County"
+],
+"part": [
+"King and Queen County",
+"Spotsylvania County"
+]
+},
+{
+"id": "S0069",
+"party": "Republican",
+"district": 26,
+"all": [
+"Gloucester County",
+"Mathews County",
+"New Kent County"
+],
+"part": [
+"Hanover County",
+"James City County",
+"King and Queen County"
+]
+},
+{
+"id": "S0120",
+"party": "Republican",
+"district": 27,
+"all": [
+"Fredericksburg"
+],
+"part": [
+"Spotsylvania County",
+"Stafford County"
+]
+},
+{
+"id": "S0088",
+"party": "Republican",
+"district": 28,
+"all": [
+"Culpeper County",
+"Greene County",
+"Madison County",
+"Orange County",
+"Rappahannock County"
+],
+"part": [
+"Fauquier County",
+"Spotsylvania County"
+]
+},
+{
+"id": "S0098",
+"party": "Democrat",
+"district": 29,
+"all": [],
+"part": [
+"Prince William County",
+"Stafford County"
+]
+},
+{
+"id": "S0126",
+"party": "Democrat",
+"district": 30,
+"all": [
+"Manassas",
+"Manassas Park"
+],
+"part": [
+"Prince William County"
+]
+},
+{
+"id": "S0125",
+"party": "Democrat",
+"district": 31,
+"all": [],
+"part": [
+"Fauquier County",
+"Loudoun County"
+]
+},
+{
+"id": "S0133",
+"party": "Democrat",
+"district": 32,
+"all": [],
+"part": [
+"Loudoun County"
+]
+},
+{
+"id": "S0117",
+"party": "Democrat",
+"district": 33,
+"all": [],
+"part": [
+"Fairfax County",
+"Prince William County"
+]
+},
+{
+"id": "S0100",
+"party": "Democrat",
+"district": 34,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "S0080",
+"party": "Democrat",
+"district": 35,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "S0124",
+"party": "Democrat",
+"district": 36,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "S0127",
+"party": "Democrat",
+"district": 37,
+"all": [
+"City of Fairfax",
+"Falls Church"
+],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "S0106",
+"party": "Democrat",
+"district": 38,
+"all": [],
+"part": [
+"Fairfax County"
+]
+},
+{
+"id": "S0135",
+"party": "Democrat",
+"district": 39,
+"all": [
+"Alexandria"
+],
+"part": [
+"Arlington County",
+"Fairfax County"
+]
+},
+{
+"id": "S0086",
+"party": "Democrat",
+"district": 40,
+"all": [],
+"part": [
+"Arlington County"
+]
+},
+{
+"id": "H0340",
+"party": "Democrat",
+"name": "Michelle Lopes Maldonado",
+"left": true
+},
+{
+"id": "S0085",
+"party": "Democrat",
+"name": "Adam P. Ebbin",
+"left": true
+},
+{
+"id": "H0334",
+"party": "Democrat",
+"name": "Elizabeth B. Bennett-Parker",
+"left": true,
+"now": "S0135"
+}
+]

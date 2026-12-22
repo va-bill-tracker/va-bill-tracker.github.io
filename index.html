@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virginia State Bill Tracker</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14171a">
+<meta name="description" content="Search every bill in the Virginia General Assembly in plain English. See where it stands, who is behind it and how they voted.">
+<meta property="og:title" content="Virginia State Bill Tracker">
+<meta property="og:description" content="Every Virginia bill in plain English.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#eef0f2;--soft:#969ca4;--line:#2d3135;--tint:#1d2125;--card:#14171a;--navy:#1f6fb5;--red:#ff7284;--go:#4aa8f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p{margin:0}a{color:var(--go)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);padding-block:26px 24px}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+#nav{display:flex;gap:4px}#nav button{min-height:44px;border:0;background:none;color:#fff;font-weight:600;padding:0 14px;border-radius:10px;font-size:17px}#nav button[aria-pressed=true]{background:#ffffff26}
+h1{display:flex;align-items:center;gap:14px;font:700 clamp(29px,4.4vw,42px)/1.05 "Libre Caslon Text",Georgia,"Times New Roman",serif;letter-spacing:-.012em}
+.mark{flex:none;width:1.62em;height:1.62em}
+h1 small{display:flex;align-items:center;gap:.8em;font:600 max(13px,.33em)/1 Figtree,system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--go);margin-bottom:.55em}
+h1 small::after{content:"";flex:1;height:1px;background:var(--line)}
+.find{position:relative;margin-top:18px}
+.find input{width:100%;height:54px;border:1px solid var(--line);border-radius:27px;padding:0 52px 0 52px;font-size:18px;background:#000;color:var(--ink)}.find input:focus{outline:0;border-color:var(--go);box-shadow:0 0 0 1px var(--go)}
+.find input::placeholder{color:var(--soft)}.find input::-webkit-search-cancel-button{display:none}
+.find svg{position:absolute;left:16px;top:17px;color:var(--soft)}
+#clear{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:24px;line-height:1}
+.show{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;background:#000;border-radius:26px;padding:4px;max-width:560px}
+.show button{flex:1;height:44px;border:0;border-radius:22px;background:none;color:var(--soft);font-weight:600;padding:0 6px;white-space:nowrap}
+.show button{position:relative;transition:color .22s}.show button[aria-pressed=true]{color:#000}
+#pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:22px;background:var(--ink);transition:transform .32s cubic-bezier(.3,.9,.3,1)}
+#topics button,#nav button{transition:background .2s,color .2s,border-color .2s}
+@media(min-width:920px){html{scrollbar-gutter:stable}}main{overflow-x:clip}section{min-height:80vh}dialog[open]{animation:in .26s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop{animation:dim .26s}@keyframes in{from{transform:translateX(48px);opacity:0}}@keyframes dim{from{opacity:0}}
+.show span{font-weight:400;opacity:.85}
+</style>
+<header><div class="wrap">
+<div class="head"><h1><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1f6fb5"/><path d="M24 9 9 17.500h30z" fill="#fff"/><path d="M11 38h26M13.500 21.500v12.500M34.500 21.500v12.500" stroke="#fff" stroke-width="3.200" stroke-linecap="round" fill="none"/><path d="m18.500 28 4 4.200 7.200-9" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span><small>Virginia</small> State Bill Tracker</span></h1><div id="nav" role="group" aria-label="View"><button data-v="bills">Bills</button><button data-v="people">Legislators</button></div></div>
+<form class="find" id="form" role="search" action="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+<input id="q" type="search" placeholder="Search topics, bills or people" aria-label="Search bills" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="Clear search" hidden>&times;</button></form>
+<div class="show" id="show" role="group" aria-label="Which bills"><i id="pill"></i><button data-k="live">Alive <span></span></button><button data-k="dead">Died <span></span></button><button data-k="all">All <span></span></button><button data-k="saved">Saved <span></span></button></div>
+</div></header>
+
+<style>
+main{display:grid;gap:18px;padding-block:18px 40px}
+#topics{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+#topics button{flex:none;min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--bg);padding:0 16px;display:flex;gap:8px;align-items:center;font-weight:500;white-space:nowrap}
+#topics button b{font-weight:500;color:var(--soft)}
+#topics button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}#topics button[aria-pressed=true] b{color:#dbe9f6}
+.bar{scroll-margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar h2{font-size:20px;flex:1 1 0;line-height:1.25}
+select{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px;flex:0 1 auto;max-width:100%}
+#pick{display:flex;flex-wrap:wrap;gap:8px}#pick:empty{display:none}
+#pick button{min-height:44px;border:0;border-radius:10px;background:var(--tint);padding:0 14px;font-weight:500}
+#fp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;max-width:460px}
+#fp label{position:relative}#fp span{position:absolute;left:14px;top:8px;font-size:13px;line-height:1.2;color:var(--soft);pointer-events:none}
+#fp select{width:100%;height:60px;padding:22px 32px 4px 14px;font-weight:600;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;cursor:pointer}
+#fp label::after{content:"";position:absolute;right:16px;top:24px;width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+#fp select.on{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+@media(min-width:920px){main{grid-template-columns:250px minmax(0,1fr);gap:36px;padding-top:28px}
+#topics{flex-direction:column;overflow:visible;gap:2px;position:sticky;top:16px;align-self:start}
+#topics button{border:0;border-radius:10px;padding:0 12px;justify-content:space-between;position:relative;overflow:hidden;min-height:44px;height:auto;white-space:normal;text-align:left;line-height:1.25;padding-block:6px}
+#topics button:hover:not([aria-pressed=true]){background:var(--tint)}}
+</style>
+<div class="wrap"><main>
+<nav id="topics" aria-label="Topics or committees"></nav>
+<section><div class="bar"><h2 id="count" aria-live="polite">Loading bills</h2>
+</div>
+<div id="fp"><label><span>Filter by chamber</span><select id="chamber"><option value="">Both</option><option value="H">House</option><option value="S">Senate</option></select></label>
+<label><span>Sort by</span><select id="sort"><option value="act">Latest activity</option><option value="file">Newest filed</option><option value="num">Bill number</option><option value="who">Legislator, A to Z</option><option value="party">Party</option><option value="vote">Closest vote</option></select>
+<select id="psort" aria-label="Sort legislators by" hidden><option value="name">Last name, A to Z</option><option value="party">Party</option><option value="dist">District</option><option value="carry">Most bills carried</option><option value="back">Most bills backed</option></select></label></div>
+<div id="pick"></div>
+
+<style>
+#list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+#list li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .12s,background .12s}
+#list li:hover{border-color:#4b535b;background:#181c20}
+.open{width:100%;text-align:left;border:0;background:none;padding:18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px}
+.open.solo{grid-template-columns:minmax(0,1fr)}
+.av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--a)}.av svg{width:25px;height:25px}
+.av.lg{width:68px;height:68px;border-radius:20px;margin-bottom:14px}.av.lg svg{width:36px;height:36px}
+.post{display:grid;gap:5px}.by{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;font-size:14px;color:var(--soft);padding-right:38px}.by b{color:var(--ink);font-weight:700}
+.open strong{font-size:19px;line-height:1.25;font-weight:700;text-wrap:pretty}
+.open em{font-style:normal;color:#c5cad0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.open small{font-size:14px;color:var(--soft);margin-top:3px}
+.badge{font-style:normal;font-weight:600;font-size:13px;line-height:22px;padding:0 9px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}
+.badge.wait{background:var(--tint);box-shadow:none;color:var(--ink)}.badge.done{background:#0d2f4b;box-shadow:none;color:#8ccbff}.badge.no{box-shadow:none;background:#3a141b;color:var(--red)}
+.star{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:none;color:var(--soft)}#list .star{position:absolute;right:8px;top:6px}
+.star[aria-pressed=true]{color:var(--go)}.star[aria-pressed=true] path{fill:currentColor}
+#more{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:600}
+#none{padding:36px 0;border-top:1px solid var(--line);margin-top:12px}#none button{margin-top:14px;min-height:44px;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:0 18px;font-weight:600}
+</style>
+<ul id="list"></ul><div id="none" hidden><h3 id="noneh"></h3><p id="nonep"></p><button id="reset">Clear all filters</button></div>
+<button id="more" hidden></button></section></main></div>
+
+<style>
+footer{padding-block:20px 40px;font-size:14px;color:var(--soft)}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+</style>
+<footer><div class="wrap"><p>Bills and summaries from the <a href="https://lis.virginia.gov/" target="_blank" rel="noopener">Virginia Legislative Information System</a>. <span id="src" role="status"></span> Party and districts from <a href="https://en.wikipedia.org/wiki/Virginia_General_Assembly" target="_blank" rel="noopener">Wikipedia</a>.</p>
+<p>Not a state website.</p></div></footer>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;overflow-y:auto}
+dialog::backdrop{background:#000000b3}
+.top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:8px 8px 8px 22px;z-index:1}
+.top b{flex:1;font-size:18px}.top button{color:#fff;height:44px;min-width:44px;border:0;background:none;margin:0}
+#x{font-size:28px;line-height:1}#back{font-weight:600;padding:0 10px}
+.does p+p{margin-top:10px}.note{font-size:14px;color:var(--soft);margin-top:8px}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}details+details{border-top:0;margin-top:-22px}summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;color:var(--soft)}details[open] summary::after{content:"\2212"}details>div{padding-bottom:16px}
+.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:7px 0;font-size:15px}.log li+li{border-top:1px solid var(--line)}.log span{color:var(--soft)}
+.names{display:flex;flex-wrap:wrap;gap:8px}.names button{min-height:44px;border:0;border-radius:10px;background:var(--tint);padding:6px 14px;font-weight:500;text-align:left}
+.vote+.vt+h3{margin-top:16px}
+.in{padding:22px;display:grid;gap:22px}
+.in h2{font-size:26px;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}.in h3{font-size:16px;margin-bottom:8px}
+.say{font-size:18px;margin-top:8px;color:var(--soft)}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;padding-bottom:14px;position:relative;color:var(--soft)}
+.steps li::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--line);margin:3px 0 0 3px;background:var(--bg);position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:11px;top:22px;bottom:-4px;width:3px;background:var(--line)}
+.steps .on{color:var(--ink)}.steps .on::before{background:var(--go);border-color:var(--go)}.steps .on.past::after{background:var(--go)}
+.steps .x{color:var(--ink)}.steps .x::before{background:var(--red);border-color:var(--red)}
+.steps b{display:block;font-weight:600}
+.vote{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}.vote i{background:var(--ink)}.vote u{background:#565c63}
+.vt{display:flex;justify-content:space-between;font-weight:600;margin-top:6px}
+dl{margin:0;display:grid;grid-template-columns:116px 1fr;gap:8px 12px}dt{color:var(--soft)}dd{margin:0}
+dd button,.sim button{border:0;background:none;padding:0;color:var(--go);text-decoration:underline;text-align:left;font-weight:500}
+.sim{list-style:none;margin:0;padding:0}.sim li{border-top:1px solid var(--line)}.sim button{width:100%;min-height:48px;padding:10px 0;text-decoration:none}.sim small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.big{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;background:var(--ink);color:#000;font-weight:700;text-decoration:none}
+</style>
+<dialog id="d" aria-labelledby="dt"><div class="top"><button id="back" hidden>Back</button><b id="dn"></b><button id="ds" class="star"></button><button id="x" aria-label="Close">&times;</button></div><div class="in" id="di"></div></dialog>
+
+
+<script>{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const PAGE='https://lis.virginia.gov/bill-details/20271/';
+
+/* Topics: a bill joins every topic whose words appear in its title.
+   If none match, the committee that has it decides. Edit freely. */
+const TOPICS=[
+['Data centers and energy',/data center|high.energy|high load|high electric|high-demand|cloud computing|electric(al)? (utilit|energy)|electricity|utilit(y|ies)|transmission line|renewable|clean energy|solar|battery (energy )?storage|geothermal|energy (load|consumer)|generators|rate case/i],
+['Land and housing',/zoning|land use|landowner|subdivision of|housing (?!convicted)|housing$|home ?buyer|dwelling|landlord|tenant|residential development|real property|building code|building permit|eminent domain|easement|property owners|rent gouging|redevelopment|site cleanup|land records|mechanics|impact fees/i],
+['Farms, water and wildlife',/agricultur|farm|peanut|water quality|waterworks|water consumption|stormwater|flood|reservoir|fisher|menhaden|catfish|pesticide|conservation(?! of funds)|sewage|state park|outdoors act|recycling|hunting|cats and dogs|pet shop|shelter pet|fungi|air pollution|bottomlands|precipitation|animal|resource protection|salt|veterinar/i],
+['Schools and colleges',/school|student|teacher|education(?! and employment)|graduation|diploma|college|university|textbook|literacy|tuition|instructor|technical prof|childhood/i],
+['Health and care',/health(?! and safety)|medic(al|aid|ation)|hospital|nurs|physician|pharmac|suicide|assisted living|care home|home care|disabilit|insurance; |infant|maternal|psycholog|foster care|adult protective|custody orders|hysterectomy|athletic training|kratom|group homes|autism|syndrome|snack|lifeguard/i],
+['Courts and crime',/court|crim(e|inal)|felon|sentenc|parole|bail\b|assault|robbery|penalt(y|ies)$|inmate|prison|correctional|judge|judicial|warrant|marijuana|custody|law.enforcement|police|firearm|weapon|trafficking|juvenile|guardianship|misdemeanor|civil action|malpractice|gambling|sexual abuse|appellate|appeal by|attorney|loiter|fines|evidence;|trespass|notar/i],
+['Taxes and budget',/\btax(es|ation)?\b|budget|\bfees?\b|revenue/i],
+['Jobs and business',/employ|wage|worker|workforce|workplace|labor|unemployment|business|warehouse|economic development|industrial|manufactur|procurement|covenants|apprentic|license?ure|barber|auctioneer|consumer|pricing|insurance|corporation(s;)|retail establishment|gift cert|creative economy|right to work|retirement|alcoholic|currency|casino|gaming|wagering|right to repair/i],
+['Voting and elections',/voter|voting|election|campaign|polling|ballot|vacancies in county/i],
+['Local government',/localit|local (govern|ordinance|approval|anti|environmental)|counties|county manager|ordinance|cemeter|pop-up events/i],
+['Roads and transport',/vehicle|transportation|highway|roadway|traffic|license plate|registration decal|speed|transit|railroad|motorcycle|aviation|bridge|fuel tax|motor sports/i],
+['Technology and privacy',/artificial intelligence|chatbot|data broker|app store|personal information|consumer data|surveillance|digital (innovation|property)|cyber|website|information technolog|instructional technology|unmanned aircraft|autonomous|broadband|synthetic media|electronic monitoring/i],
+['Veterans and safety',/veteran|military|armed forces|national guard|service member|fire(fighter| marshal| personnel)|emergency (service|medical|response)|911|line of duty|dispatcher|public safety/i],
+['State symbols and honors',/commending|celebrating the life|official state|state snack|awareness month|cuisine day|heritage week|salt week|legal holidays|memorial bridge/i]];
+const BYCOM={H01:2,H07:9,H08:5,H09:3,H10:6,H14:7,H15:5,H18:8,H19:10,H21:11,H24:4,S01:2,S02:7,S04:3,S07:9,S08:8,S11:10,S13:5};
+const LONG=[['RS (&|and) UT','Retail sales and use tax'],['amdnt\\.','amendment'],['jt\\. subcom\\.','joint subcommittee'],["Gov't\\.?",'Government'],['rel\\. to','relating to'],['w/','with '],['Va\\.(?!-)','Virginia'],['Va\\.-','Virginia-'],['Depts?\\.','Department'],['Med\\. assistance serv\\.','Medical assistance services'],['prog\\.','program'],['prof\\.','professional'],['bds\\.','boards'],['reg\\.','regulation'],['regs?mnts','requirements'],['reqmnts','requirements'],['reqs\\.','requirements'],['info\\.','information'],['assoc\\.','association'],['provs?\\.','provisions'],['prop\\.','property'],['temp\\.','temperature'],['fac\\.','facilities'],['fed\\.','federal'],['ed\\.','education'],['yr\\.','year'],['max\\.','maximum'],['emerg\\.','emergency'],['serv\\.','services'],['Orgs\\.','organizations'],['Prod\\.','Products'],['Comm\\.','Committee'],['assist\\.','assistance'],['Sec\\. of','Secretary of'],['Tax\\. to','Taxation to'],['SCC','State Corporation Commission'],['DHCD','Department of Housing and Community Development'],['DCR','Department of Conservation and Recreation'],['DEQ','Department of Environmental Quality'],['DOE','Department of Education'],['DJJ','Department of Juvenile Justice'],['DMAS','Department of Medical Assistance Services'],['DSS','Department of Social Services'],['VDH','Department of Health'],['VSP','Virginia State Police'],['SHHR','Secretary of Health and Human Resources'],['SCHEV','State Council of Higher Education'],['JLARC','the state audit commission (JLARC)'],['FOIA','Freedom of Information Act'],['CIO','chief information officer']].map(([a,b])=>[new RegExp('(?<![\\w.])'+a+(/\w$/.test(a)?'(?!\\w)':''),'g'),b]);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+
+function csv(t,least=6){t=t.replace(/^\uFEFF/,'');const out=[];let row=[],f='',on=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(on){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else on=false}else f+=c}
+  else if(c==='"')on=true;else if(c===','){row.push(f);f=''}
+  else if(c==='\n'){row.push(f.replace(/\r$/,''));out.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);out.push(row)}
+ const h=out.shift()||[];return out.filter(r=>r.length>=least).map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]||'').trim()])))}
+const time=s=>{const m=/^(\d+)\/(\d+)\/(\d{4})/.exec(s||'');return m?new Date(+m[3],m[1]-1,+m[2]).getTime():0};
+const day=n=>n?new Date(n).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'Not listed';
+const short=n=>n?new Date(n).toLocaleDateString('en-US',{month:'short',day:'numeric',...(new Date(n).getFullYear()===new Date().getFullYear()?{}:{year:'numeric'})}):'';
+const com=a=>{const m=/^(?:Left in(?: Committee)?|Referred to Committee (?:on|for)) (.+)$/.exec(a||'');return m?m[1].replace('Agriculture Chesapeake','Agriculture, Chesapeake').trim():''};
+
+const flat=x=>x.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&#(\d+);/g,(m,n)=>String.fromCodePoint(+n)).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const paras=x=>x.replace(/<\/p>/gi,'').split(/<p[^>]*>/i).map((q,i)=>flat(i<2?q.replace(/^\s*(<(b|strong)>[\s\S]*?<\/\2>\s*)+/i,''):q).replace(/^[.;,]\s*/,'')).filter(Boolean);
+const mark5381=x=>{let h=5381;for(const c of x.replace(/\s+/g,''))h=(Math.imul(h,33)+c.codePointAt(0))>>>0;return h};
+const bid=x=>(x||'').trim().replace(/^([A-Z]+)0*(\d+)/,'$1$2');
+/* Everything about a bill that lives in the other files, keyed by bill number. */
+let sums={},hist={},spon={},plain={},roster=[],people=[],byId={},coms={};
+function build(r){
+ const id=r.Bill_id,H=id[0]==='H',y=k=>r[k]==='Y';let t=r.Bill_description.replace(/\s+/g,' ').trim();const raw=t;
+ for(const[a,b]of LONG)t=t.replace(a,b);
+ t=t.replace(/[.;,]$/,'');
+ const cut=t.indexOf(';');let head=cap(cut>0?t.slice(0,cut):t),rest=cut>0?cap(t.slice(cut+1).trim()):'';
+ /* When the title opens with only an agency's name, lead with what the bill does. */
+ if(rest&&/^(Department of [\w ,&]+|State Corporation Commission|Virginia State Police)$/.test(head)&&!/ to study /.test(head))[head,rest]=[rest,head];
+ const acts=[['House',r.Last_house_action,time(r.Last_house_action_date)],['Senate',r.Last_senate_action,time(r.Last_senate_action_date)],['Conference',r.Last_conference_action,time(r.Last_conference_action_date)],['Governor',r.Last_governor_action,time(r.Last_governor_action_date)]].filter(a=>a[1]).sort((a,b)=>b[2]-a[2]);
+ const last=acts[0]||['','No action listed',0];
+ const law=y('Approved')||!!r.Chapter_id||/approved|acts of assembly/i.test(r.Last_governor_action),veto=y('Vetoed'),both=y('Passed'),ph=y('Passed_house'),ps=y('Passed_senate'),dead=y('Failed')||veto;
+ const one=H?ph:ps,first=H?'House':'Senate',second=H?'Senate':'House',c=com(last[1]);
+ /* stage 1 filed, 2 committee, 3 passed first chamber, 4 passed both, 5 law */
+ const stage=law?5:both?4:one?3:/^(Left in|Referred to Committee|Reported)/.test(last[1])||dead?2:1;
+ const where=c?last[0]+' '+c:'';
+ const say=law?'Became law':veto?'Vetoed by the governor':dead?(one?`Passed the ${first}, then died in ${where||'the '+second}`:`Died in ${where||'committee'}`):both?'Passed both chambers':one?`Passed the ${first}, now in the ${second}`:stage===2?`In ${where||'committee'}`:/laid on/.test(last[1])||/^Prefiled/.test(last[1])?'Filed for the start of session':'Filed, waiting for a committee';
+ let vote=null;for(const a of acts){const m=/\((\d+)-Y (\d+)-N(?: (\d+)-A)?\)/.exec(a[1]);if(m){vote={y:+m[1],n:+m[2],a:+(m[3]||0),in:a[0],on:a[2]};break}}
+ const ev=hist[id]||[],votes=[];
+ for(const ch of['House','Senate']){const p=ev.filter(e=>e.ch===ch&&/passed (House|Senate)/i.test(e.t)&&/\d+-Y/.test(e.t)).pop();if(p){const m=/(\d+)-Y (\d+)-N/.exec(p.t);if(m)votes.push({in:ch,y:+m[1],n:+m[2],on:p.d})}}
+ if(!votes.length&&vote&&/passed/i.test(acts.find(a=>/\d+-Y/.test(a[1]))?.[1]||''))votes.push(vote);
+ /* The day each stage was reached, where the state's files say. */
+ const past=(ch)=>ev.filter(e=>e.ch===ch&&/passed (House|Senate)|^Agreed to by (House|Senate)/i.test(e.t)).pop()?.d||acts.find(a=>a[0]===ch&&/passed (House|Senate)|^Agreed to by (House|Senate)/i.test(a[1]))?.[2]||0;
+ const sent=ev.find(e=>/^Referred to Committee/.test(e.t))?.d||acts.find(a=>/^Referred to Committee/.test(a[1]))?.[2]||0,filed=time(r.Introduction_date);
+ const on=[filed,sent,past(first),past(second)],when=law||dead?last[2]:both?Math.max(on[2],on[3])||last[2]:one?on[2]||last[2]:stage===2?last[2]:filed;
+ votes.sort((a,b)=>b.on-a.on);vote=votes[0]||null;
+ const sm=sums[id],does=sm?paras(sm.html):[],pl=plain[id]&&sm&&plain[id].sum===mark5381(sm.html)?plain[id].text:'';
+ const chief=byId[r.Patron_id],party=chief?.party||'',full=chief?chief.name:r.Patron_name,backs=(spon[id]||[]).filter(x=>x.id!==r.Patron_id);
+ let tp=TOPICS.map((x,i)=>x[1].test(raw)||x[1].test(t)?i:-1).filter(i=>i>=0);if(!tp.length){const k=BYCOM[r.Last_senate_committee_id]??BYCOM[r.Last_house_committee_id];if(k!=null)tp=[k]}
+ return{id,H,num:+id.replace(/\D/g,''),kind:id.replace(/\d/g,''),raw,head,rest,who:r.Patron_name,pid:r.Patron_id,full,party,backs,ev,votes,does,pl,ver:sm?.ver||'',title:H?'Delegate':'Senator',dead,law,stage,say,first,second,one,both,veto,last,vote,tp,filed,on,when,
+  stop:dead?(veto?5:one?4:2):0,
+  find:[id,id.replace(/(\D+)(\d+)/,'$1 $2'),raw,t,full,party,where,say].join(' ').toLowerCase(),deep:(pl+' '+does.join(' ')).toLowerCase()}}
+
+let bills=[],saved=new Set(),n=40,S={q:'',show:'live',topic:-1,chamber:'',sort:'act',who:'',view:'bills',com:'',psort:'name'};
+try{saved=new Set(JSON.parse(store.get('bf-saved')||'[]'));Object.assign(S,JSON.parse(store.get('bf-view')||'{}'));if(S.topic>=TOPICS.length)S.topic=-1}catch{}
+const inShow=(b,s=S.show)=>s==='all'||(s==='saved'?saved.has(b.id):s==='dead'?b.dead:!b.dead);
+const words=()=>S.q.toLowerCase().replace(/\b(hb|sb|hj|sj|hr|sr)\s+(\d)/g,'$1$2').split(/\s+/).filter(Boolean).map(w=>w.length>4?w.replace(/s$/,''):w);
+const base=(show=S.show)=>{const w=words();return bills.filter(b=>inShow(b,show)&&(!S.chamber||(b.H?'H':'S')===S.chamber)&&(!S.who||b.pid===S.who)&&w.every(x=>/^[hs][bjr]\d+$/.test(x)?b.id.toLowerCase().startsWith(x):b.find.includes(x)||b.deep.includes(x)))};
+const inTitle=b=>words().includes(b.id.toLowerCase())?-1:words().every(x=>b.find.includes(x))?0:1;
+const margin=b=>b.vote?Math.abs(b.vote.y-b.vote.n):1e9;
+const SORT={act:(a,b)=>b.last[2]-a.last[2]||b.num-a.num,file:(a,b)=>b.filed-a.filed||b.num-a.num,num:(a,b)=>a.kind.localeCompare(b.kind)||a.num-b.num,who:(a,b)=>a.who.localeCompare(b.who)||a.num-b.num,party:(a,b)=>a.party.localeCompare(b.party)||a.who.localeCompare(b.who)||a.num-b.num,vote:(a,b)=>margin(a)-margin(b)||a.num-b.num};
+const starSvg='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>';
+const star=b=>`<button class="star" data-star="${esc(b.id)}" aria-pressed="${saved.has(b.id)}" aria-label="Save ${esc(b.id)}">${starSvg}</button>`;
+/* One icon and color per topic, in the same order as TOPICS. The last one is for bills with no topic. */
+const ICONS=[['M13 3 5 14h6l-1 7 8-11h-6z','#8a6a1f'],['M4 11.5 12 5l8 6.5V20H4zM10 20v-5h4v5','#8a5a3c'],['M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l8-8','#4c7a45'],['M2 9.5 12 5l10 4.5L12 14zM6 11.5V16c3 2.500 9 2.500 12 0v-4.500','#7a5a8c'],['M12 20S4 15 4 9.500A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2C20 15 12 20 12 20z','#a0527a'],['M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z','#5f6673'],['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9c-.8-1-1.800-1.400-3-1.400-1.700 0-3 .8-3 2.200 0 3 6 1.500 6 4.400 0 1.400-1.300 2.200-3 2.200-1.200 0-2.300-.5-3-1.500M12 6v12','#35786b'],['M4 8h16v11H4zM9 8V5h6v3M4 13h16','#94602c'],['M4 13h16v7H4zM8 13V4h8v9M10 8.500l1.500 1.500L14 7','#6b5fa3'],['M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3 10h18L12 4z','#776a55'],['M8 4 4 20M16 4l4 16M12 5v3M12 11v3M12 17v3','#4d6f7d'],['M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4','#2f7f8c'],['M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z','#6d7440'],['M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z','#96703a'],['M6 3h8l5 5v13H6zM14 3v5h5M9.500 13h6M9.500 17h6','#5f6673']];
+const icon=(b,big)=>{const[d,c]=ICONS[b.tp[0]??14];return`<i class="av${big?' lg':''}" style="--a:${c}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></i>`};
+const nice=id=>id.replace(/(\D+)(\d+)/,'$1 $2');
+const badge=b=>{const[t,c]=b.law?['Law','done']:b.veto?['Vetoed','no']:b.dead?['Died','no']:b.both?['Passed','done']:b.one?['Passed '+b.first,'done']:b.stage===2?['In committee','wait']:['Filed',''];return`<i class="badge ${c}">${t}</i>`};
+
+const last=p=>p.name.replace(/,? (Jr|Sr|I+V?)\.?$/,'').split(' ').pop();
+const list3=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const place=p=>{const a=p.all||[],q=p.part||[];return q.length?(a.length?a.join(', ')+', and parts of ':'Parts of ')+list3(q):list3(a)};
+function drawPeople(){
+ const w=S.q.toLowerCase().split(/\s+/).filter(Boolean),pool=people.filter(p=>(!S.chamber||p.id[0]===S.chamber)&&w.every(x=>p.find.includes(x))),list=pool.filter(p=>!S.com||p.coms.includes(S.com));
+ list.sort({name:(a,b)=>last(a).localeCompare(last(b)),party:(a,b)=>(a.party||'').localeCompare(b.party||'')||last(a).localeCompare(last(b)),dist:(a,b)=>a.id[0].localeCompare(b.id[0])||a.district-b.district,carry:(a,b)=>b.carry.length-a.carry.length||last(a).localeCompare(last(b)),back:(a,b)=>b.back.length-a.back.length||last(a).localeCompare(last(b))}[S.psort]);
+ const cs=Object.keys(coms).filter(c=>!S.chamber||c[0]===S.chamber).map(c=>[c,coms[c],pool.filter(p=>p.coms.includes(c)).length]).filter(c=>c[2]||c[0]===S.com);
+ $('topics').innerHTML=[['','All committees',pool.length],...cs.sort((a,b)=>a[1].localeCompare(b[1]))].map(([c,t,k])=>`<button data-c="${esc(c)}" aria-pressed="${S.com===c}"><span>${esc(t)}</span><b>${k}</b></button>`).join('');
+ $('count').textContent=`${list.length} ${list.length===1?'legislator':'legislators'}${S.com?' on '+coms[S.com]:''}`;$('pick').innerHTML='';
+ $('list').innerHTML=list.map(p=>`<li><button class="open solo" data-id="${esc(p.id)}"><span class="post"><span class="by">${[p.title,p.party,p.district&&'District '+p.district].filter(Boolean).join(', ')}${S.psort==='carry'?`, ${p.carry.length} carried`:S.psort==='back'?`, ${p.back.length} backed`:''}</span><strong>${esc(p.name)}</strong><em>${esc(place(p))}</em></span></button></li>`).join('');
+ $('more').hidden=true;$('none').hidden=!!list.length;$('noneh').textContent='No legislators match';$('nonep').textContent='Try a last name, or a county or city.'}
+function draw(){
+ store.set('bf-view',JSON.stringify({...S,q:'',who:''}));
+ const P=S.view==='people';for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);
+ $('show').hidden=P;$('sort').hidden=P;$('psort').hidden=!P;$('psort').value=S.psort;$('chamber').value=S.chamber;$('chamber').classList.toggle('on',!!S.chamber);$('clear').hidden=!S.q;$('q').placeholder=P?'Search by name, county or city':'Search topics, bills or people';if($('q').value!==S.q)$('q').value=S.q;
+ if(P)return drawPeople();
+ const pool=base(),list=(S.topic<0?pool:pool.filter(b=>b.tp.includes(S.topic))).sort(SORT[S.sort]);
+ if(S.q&&S.sort==='act')list.sort((a,b)=>inTitle(a)-inTitle(b));
+ const tabs=[...document.querySelectorAll('.show button')];tabs.forEach((t,i)=>{const on=t.dataset.k===S.show;t.setAttribute('aria-pressed',on);t.lastElementChild.textContent=bills.filter(b=>inShow(b,t.dataset.k)).length;if(on)$('pill').style.transform=`translateX(${i*100}%)`});
+ const total=TOPICS.map((_,i)=>bills.filter(b=>b.tp.includes(i)).length); /* fixed order, so topics stay put between tabs */
+ const cnt=TOPICS.map((_,i)=>pool.filter(b=>b.tp.includes(i)).length);
+ $('topics').innerHTML=[[-1,'All topics',pool.length]].concat(TOPICS.map((t,i)=>[i,t[0],cnt[i]]).filter(t=>t[2]||t[0]===S.topic||!S.q&&S.show!=='saved').sort((a,b)=>total[b[0]]-total[a[0]])).map(([i,t,c])=>`<button data-t="${i}" aria-pressed="${S.topic===i}"><span>${t}</span><b>${c}</b></button>`).join('');
+ $('count').textContent=`${list.length} ${list.length===1?'result':'results'}${S.topic<0?'':' in '+TOPICS[S.topic][0].toLowerCase()}`;
+ $('pick').innerHTML=S.who?`<button id="nowho">Only ${esc(byId[S.who]?.name||S.who)} &times;</button>`:'';
+ $('list').innerHTML=list.slice(0,n).map(b=>`<li><button class="open" data-id="${esc(b.id)}">${icon(b)}<span class="post"><span class="by"><b>${esc(nice(b.id))}</b>${badge(b)}<span>${short(b.when)}</span></span><strong>${esc(b.head)}</strong>${b.pl||b.does[0]||b.rest?`<em>${esc(b.pl||b.does[0]||b.rest)}</em>`:''}<small>${b.title} ${esc(b.full)}${b.party?', '+b.party:''}</small></span></button>${star(b)}</li>`).join('');
+ $('more').hidden=list.length<=n;$('more').textContent=`Show ${Math.min(40,list.length-n)} more`;
+ $('none').hidden=!!list.length;$('noneh').textContent=S.show==='saved'&&!saved.size?'No saved bills yet':'No bills match';$('nonep').textContent=S.show==='saved'&&!saved.size?'Tap the bookmark next to a bill to keep it here.':'Try a shorter word, or look in All.';$('sort').value=S.sort}
+
+const STOP=new Set('and the of for to in on by from with certain virginia act state established report department commonwealth penalty civil penalties local public requirements program fund'.split(' '));
+const keys=b=>new Set(b.raw.toLowerCase().match(/[a-z]{3,}/g)?.filter(w=>!STOP.has(w)).map(w=>w.replace(/s$/,''))||[]);
+function similar(b){const k=keys(b);return bills.filter(o=>o!==b).map(o=>{const j=keys(o);let s=0;for(const w of k)if(j.has(w))s++;return[o,s/(Math.min(k.size,j.size)||1),s]}).filter(x=>x[2]>=2&&x[1]>=.5||x[0].raw===b.raw).sort((x,y)=>y[1]-x[1]||y[2]-x[2]).slice(0,5).map(x=>x[0])}
+
+const row=o=>`<li><button data-id="${esc(o.id)}">${esc(o.id)}: ${esc(o.head)}<small>${o.rest?esc(o.rest)+'<br>':''}${esc(o.say)}</small></button></li>`;
+const trail=[];
+function open(id,back){const b=bills.find(x=>x.id===id),p=byId[id];if(!b&&!p)return false;
+ if(!$('d').open)trail.length=0;if(!back&&trail[trail.length-1]!==id)trail.push(id);
+ $('back').hidden=trail.length<2;$('ds').hidden=!b;
+ if(p)person(p);else bill(b);
+ if(!$('d').open)$('d').showModal();$('d').scrollTop=0;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);return true}
+function person(p){$('dn').textContent=p.title;
+ const live=p.carry.filter(b=>!b.dead),dead=p.carry.filter(b=>b.dead),part=(t,l)=>l.length?`<div><h3>${t} (${l.length})</h3><ul class="sim">${l.map(row).join('')}</ul></div>`:'';
+ $('di').innerHTML=`<div><h2 id="dt">${esc(p.name)}</h2><p class="say">${[p.party,p.district&&'District '+p.district].filter(Boolean).join(', ')}</p></div>
+ ${p.left?`<p>${p.left}</p>`:''}${place(p)?`<div><h3>Represents</h3><p>${esc(place(p))}</p></div>`:''}
+ ${p.coms.length?`<div><h3>Committees</h3><p>${esc(p.coms.map(c=>coms[c].replace(/^(House|Senate) /,'')).join('; '))}</p></div>`:''}
+ ${p.subs.length?`<details><summary>Subcommittees (${p.subs.length})</summary><div>${p.subs.map(esc).join('<br>')}</div></details>`:''}
+ ${part('Carrying now',live)}${part('Carried, but died',dead)}${part('Backs someone else’s bill',p.back)}
+ <p class="note">This covers new 2027 bills and bills held over from 2026. It leaves out 2026 bills that passed or failed last session, so it is not a full record.</p>`}
+function bill(b){
+ const at=i=>b.on[i]?day(b.on[i]):'',st=[['Filed',day(b.filed)],['In committee',b.stage===2&&!b.stop?[b.say.replace(/^In /,''),at(1)].filter(Boolean).join(', '):b.stop===2?b.say+', '+day(b.last[2]):at(1)],[`Passed the ${b.first}`,b.stage>=3?at(2):''],[`Passed the ${b.second}`,b.stage>=4?at(3):''],['Became law',b.law?day(b.last[2]):'']],sim=similar(b);
+ $('dn').textContent=b.id.replace(/(\D+)(\d+)/,'$1 $2');$('ds').innerHTML=starSvg;$('ds').dataset.star=b.id;$('ds').setAttribute('aria-pressed',saved.has(b.id));$('ds').setAttribute('aria-label','Save '+b.id);
+ const official=b.does.map(x=>`<p>${esc(x)}</p>`).join('');
+ $('di').innerHTML=`<div>${icon(b,1)}<h2 id="dt">${esc(b.head)}</h2>${b.rest&&!b.pl&&!official?`<p class="say">${esc(b.rest)}</p>`:''}</div>
+ ${b.pl?`<div class="does"><h3>In plain words</h3><p>${esc(b.pl)}</p><p class="note">Written by AI from the state’s summary. Read the state’s wording before you quote it.</p></div><details><summary>The state’s summary</summary><div class="does">${official}</div></details>`:official?`<div class="does"><h3>What it does</h3>${official}<p class="note">The state’s own summary${b.ver?', '+esc(b.ver):''}.</p></div>`:'<p class="note">The state’s file has no summary for this one, only its title.</p>'}
+ <div><h3>Where it stands</h3><ol class="steps">${st.map((s,i)=>{const k=i+1,x=k===b.stop,past=k<Math.max(b.stage,b.stop);return`<li class="${x?'x':k<=b.stage?'on'+(past?' past':''):''}"><span><b>${x&&k===4?'Stopped in the '+b.second:x&&k===5?'Vetoed':s[0]}</b>${esc(x&&!s[1]?day(b.last[2]):s[1])}</span></li>`}).join('')}</ol></div>
+ ${b.votes.length?`<div>${b.votes.map(v=>`<h3>${v.in} vote, ${day(v.on)}</h3><div class="vote" aria-hidden="true"><i style="width:${v.y/(v.y+v.n||1)*100}%"></i>${v.n?'<u style="flex:1"></u>':''}</div><div class="vt"><span>${v.y} yes</span><span>${v.n} no</span></div>`).join('')}</div>`:''}
+ <a class="big" href="${PAGE+encodeURIComponent(b.id)}" target="_blank" rel="noopener">Read it on the state’s site</a>
+ <div><h3>Carried by</h3><div class="names"><button data-id="${esc(b.pid)}">${b.title} ${esc(b.full)}${b.party?', '+b.party:''}</button></div></div>
+ ${b.backs.length?`<div><h3>Also backed by ${b.backs.length}</h3><div class="names">${b.backs.map(x=>`<button data-id="${esc(x.id)}">${esc(byId[x.id]?.name||x.name)}${byId[x.id]?.party?', '+byId[x.id].party:''}</button>`).join('')}</div></div>`:''}
+ ${b.ev.length?`<details><summary>Every step (${b.ev.length})</summary><div><ul class="log">${b.ev.slice().reverse().map(e=>`<li><span>${new Date(e.d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span><div>${e.ch}: ${esc(e.t)}</div></li>`).join('')}</ul></div></details>`:''}
+ <details><summary>Official details</summary><div><dl><dt>Topics</dt><dd>${b.tp.map(i=>TOPICS[i][0]).join(', ')||'Not sorted'}</dd><dt>Last update</dt><dd>${esc(b.last[1])}, ${day(b.last[2])}</dd><dt>Title</dt><dd>${esc(b.raw)}</dd></dl><p class="note">Topics are sorted automatically.</p></div></details>
+ ${sim.length?`<div><h3>Similar bills</h3><ul class="sim">${sim.map(o=>`<li><button data-id="${esc(o.id)}">${esc(o.id)}: ${esc(o.head)}<small>${o.rest?esc(o.rest)+'<br>':''}${o.title} ${esc(o.full)}${o.party?', '+o.party:''}. ${esc(o.say)}</small></button></li>`).join('')}</ul></div>`:''}`}
+
+const NAMES=['SubCommitteeMembers','CommitteeMembers','SubCommittees','Committees','Summaries','Sponsors','Members','History','Bills'];
+function use(f,label){
+ const rows=csv(f.Bills||'');if(!rows.length||!('Bill_id'in rows[0])||!('Failed'in rows[0]))return false;
+ const T=k=>f[k]?csv(f[k],2):[],HS=c=>c==='H'?'House':'Senate',tr=x=>(x||'').trim();
+ sums={};for(const r of T('Summaries')){const id=bid(r.SUM_BILNO),ty=tr(r.SUMMARY_TYPE).replace(/^SUMMARY /,'').toLowerCase().replace('house','the House').replace('senate','the Senate'),old=sums[id];if(!old||!/introduced/.test(ty)||/introduced/.test(old.ver))sums[id]={html:r.SUMMARY_TEXT,ver:ty}}
+ hist={};for(const r of T('History')){const m=/^([HSCG]) ?([\s\S]*)$/.exec(tr(r.History_description));if(m)(hist[bid(r.Bill_id)]??=[]).push({d:time(r.History_date),ch:({H:'House',S:'Senate',G:'Governor',C:'Conference'})[m[1]],t:m[2].replace(/\s+/g,' ')})}
+ coms={};for(const r of T('Committees'))coms[tr(r.COM_COMNO)]=HS(tr(r.CHAMBER))+' '+tr(r.COM_NAME);
+ byId={};people=T('Members').map(r=>{const id=tr(r.MBR_MBRNO),name=tr(r.MBR_NAME).replace(/\s+/g,' ');return byId[id]={id,name,title:id[0]==='H'?'Delegate':'Senator',coms:[],subs:[],carry:[],back:[]}});
+ /* Party and district are not in the state's files. data/roster.json adds them, plus members who left since filing a bill. */
+ for(const x of roster){if(x.left)byId[x.id]={id:x.id,name:x.name,title:x.id[0]==='H'?'Delegate':'Senator',coms:[],subs:[],carry:[],back:[],left:x.now?'Moved to the Senate in 2026.':'Left office in 2026.'};const p=byId[x.id];if(p)Object.assign(p,{party:x.party,district:x.district,all:x.all||[],part:x.part||[]})}
+ for(const r of T('CommitteeMembers')){const p=byId[tr(r.CMB_MBRNO)],c=tr(r.CMB_COMNO);if(p&&coms[c]&&!p.coms.includes(c))p.coms.push(c)}
+ const sub={};for(const r of T('SubCommittees'))sub[tr(r.COMMITTEE_NUMBER)+tr(r.SUBCOMMITTEE_NUMBER)]=tr(r.SUBCOMMITTEE_NAME);
+ for(const r of T('SubCommitteeMembers')){const p=byId[tr(r.MEMBER_NUMBER)],c=tr(r.COMMITTEE_NUMBER),s=sub[c+tr(r.SUBCOMMITTEE_NUMBER)];if(p&&s)p.subs.push((coms[c]||'').replace(/^(House|Senate) /,'')+': '+s)}
+ spon={};for(const r of T('Sponsors')){const id=tr(r.MEMBER_ID),l=spon[bid(r.BILL_NUMBER)]??=[];if(/patron/i.test(r.PATRON_TYPE)&&!l.some(x=>x.id===id))l.push({id,name:tr(r.MEMBER_NAME)})}
+ bills=rows.filter(r=>r.Bill_id).map(build);
+ for(const b of bills){byId[b.pid]?.carry.push(b);for(const x of b.backs)byId[x.id]?.back.push(b)}
+ for(const p of people)p.find=[p.name,p.title,p.party,'district '+p.district,...(p.all||[]),...(p.part||[])].join(' ').toLowerCase();
+ 
+ $('src').textContent=label;n=40;draw();return true}
+let BUILT='';
+/* data/updated.json says when the files were fetched and how often a job refetches them (0 means no schedule). */
+const stamp=j=>{const f=(d,o)=>d.toLocaleString('en-US',{timeZone:'America/New_York',...o}),clock={hour:'numeric',minute:'2-digit'},date={month:'long',day:'numeric',year:'numeric'},at=new Date(j.updated);if(isNaN(at))return'';
+ const next=new Date(+at+j.refresh_minutes*6e4),same=f(next,date)===f(new Date(),date);
+ return`Updated ${f(at,date)} at ${f(at,clock)}. Next refresh: ${!(j.refresh_minutes>0)?'not scheduled yet':next<new Date()?'due any time now':same?'about '+f(next,clock):f(next,date)+', about '+f(next,clock)}.`};
+const get=async(n)=>{const r=await fetch('data/'+n);if(!r.ok)throw Error(n);return r.text()};
+let built=null;
+async function boot(){
+ store.del('bf-csv');store.del('bf-when');try{indexedDB.deleteDatabase('bill-finder')}catch{}
+ try{if(!built){const t=await Promise.all(NAMES.map(n=>get(n+'.csv').catch(e=>{if(n==='Bills')throw e;return''})));built=Object.fromEntries(NAMES.map((n,i)=>[n,t[i]]));try{BUILT=stamp(JSON.parse(await get('updated.json')))}catch{}try{roster=JSON.parse(await get('roster.json'))}catch{}try{plain=Object.fromEntries(JSON.parse(await get('plain.json')).map(x=>[x.id,x]))}catch{}}}catch{}
+ if(!built||!use(built,BUILT)){$('count').textContent='The bills did not load';$('src').textContent='Reload the page to try again.'}
+ hash()}
+function hash(){const id=decodeURIComponent(location.hash.slice(1));if(id&&bills.length)open(id)}
+const mark=id=>{saved.has(id)?saved.delete(id):saved.add(id);store.set('bf-saved',JSON.stringify([...saved]));draw();if($('ds').dataset.star===id)$('ds').setAttribute('aria-pressed',saved.has(id))};
+/* On wide screens the list glides in from the side you moved toward. Skipped for people who turn motion off. */
+const glide=(dx=0)=>{if(matchMedia('(min-width:920px) and (prefers-reduced-motion:no-preference)').matches)$('list').animate?.([{opacity:0,transform:`translate(${dx*36}px,${dx?0:10}px)`},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})};
+const again=()=>{n=40;draw()};
+
+$('q').addEventListener('input',e=>{S.q=e.target.value;again()});
+/* Search or Enter on the keyboard closes it and jumps to the results. So does dragging the list. */
+$('form').onsubmit=e=>{e.preventDefault();$('q').blur();setTimeout(()=>document.querySelector('.bar').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),120)};
+document.querySelector('main').addEventListener('touchmove',()=>{if(document.activeElement===$('q'))$('q').blur()},{passive:true});
+$('clear').onclick=()=>{S.q='';again();$('q').focus()};
+$('chamber').onchange=e=>{S.chamber=e.target.value;again();glide()};$('sort').onchange=e=>{S.sort=e.target.value;again();glide()};$('psort').onchange=e=>{S.psort=e.target.value;again();glide()};
+$('back').onclick=()=>{trail.pop();open(trail[trail.length-1],true)};
+$('more').onclick=()=>{n+=40;draw()};
+$('reset').onclick=()=>{S={...S,q:'',show:'live',topic:-1,chamber:'',who:'',com:''};again()};
+$('x').onclick=()=>$('d').close();$('d').addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
+$('d').addEventListener('click',e=>{if(e.target===$('d'))$('d').close()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;
+ if(a.star){mark(a.star);if(!$('d').open)document.querySelector(`#list [data-star="${CSS.escape(a.star)}"]`)?.focus()}
+ else if(a.id)open(a.id);
+ else if(a.k){const o=['live','dead','all','saved'],d=Math.sign(o.indexOf(a.k)-o.indexOf(S.show));if(d){S.show=a.k;again();glide(d)}}
+ else if(a.t){S.topic=+a.t;const L=$('topics').scrollLeft;again();$('topics').scrollLeft=L;glide();document.querySelector(`[data-t="${a.t}"]`)?.focus({preventScroll:true})}
+ else if(a.v){S.view=a.v;S.q='';again();glide(a.v==='people'?1:-1);document.querySelector(`#nav [data-v=${a.v}]`).focus()}
+ else if('c'in a){S.com=a.c;const L=$('topics').scrollLeft;again();$('topics').scrollLeft=L;glide();document.querySelector(`[data-c="${CSS.escape(a.c)}"]`)?.focus({preventScroll:true})}
+ else if(b.id==='nowho'){S.who='';again()}});
+addEventListener('hashchange',hash);
+boot()}
+</script></body></html>
