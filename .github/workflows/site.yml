@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
+      url: ${{ steps.publish.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -41,6 +41,14 @@ jobs:
         with:
           path: _site
       - id: publish
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      # GitHub sometimes cannot find the files it was just given. Waiting and trying again fixes it.
+      - if: steps.publish.outcome == 'failure'
+        run: sleep 45
+      - id: again
+        if: steps.publish.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       # GitHub turns off schedules in public repositories with no commits for 60 days.
