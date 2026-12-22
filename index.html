@@ -221,10 +221,10 @@ function build(r){
   stop:dead?(veto?5:one?4:2):0,
   find:[id,id.replace(/(\D+)(\d+)/,'$1 $2'),raw,t,full,party,where,say].join(' ').toLowerCase(),deep:(pl+' '+does.join(' ')).toLowerCase()}}
 
-/* The flame means something happened in the last two days. */
-const FIRE=`<svg class="fire" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c.6 3.6-1 5.4-2.7 7.3C9.900 8.300 9.700 7.400 9.800 6.300 6.800 8.700 5 11.600 5 14.700 5 18.900 8.100 22 12 22s7-3.100 7-7.300C19 9.700 16.200 5.200 13 2z"/><path class="in2" d="M12.200 12c.2 1.900-2.700 3-2.700 5.700 0 1.600 1.100 2.800 2.600 2.800s2.700-1.200 2.700-2.900c0-2.100-1.300-3.900-2.600-5.600z"/></svg>`,isHot=b=>{const t=new Date(asOf);t.setHours(0,0,0,0);t.setDate(t.getDate()-1);return b.news.length>0&&b.news[0].d>=+t};
-/* New means it happened in the 7 days before the data was last updated. */
-const DAYS=7,NEWS=[['','Everything new'],['intro','Introduced'],['move','Updates'],['text','New wording']];
+/* The flame marks every bill that is in New. */
+const FIRE=`<svg class="fire" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c.6 3.6-1 5.4-2.7 7.3C9.900 8.300 9.700 7.400 9.800 6.300 6.800 8.700 5 11.600 5 14.700 5 18.900 8.100 22 12 22s7-3.100 7-7.300C19 9.700 16.200 5.200 13 2z"/><path class="in2" d="M12.200 12c.2 1.900-2.700 3-2.700 5.700 0 1.600 1.100 2.800 2.600 2.800s2.700-1.200 2.700-2.900c0-2.100-1.300-3.900-2.600-5.600z"/></svg>`,isHot=b=>b.news.length>0;
+/* New means dated today or yesterday, counted from when the data was last updated. The state gives dates, not times, so this is the closest it gets to 24 hours. */
+const DAYS=2,NEWS=[['','Everything new'],['intro','Introduced'],['move','Updates'],['text','New wording']];
 let asOf=0;
 const votes2=t=>t.replace(/\((\d+)-Y (\d+)-N(?: (\d+)-A)?\)/,(m,y,n)=>`(${y} yes, ${n} no)`);
 const wording=(id,doc)=>{const e=doc.slice(id.length);return /^CHAP/.test(doc)?'Final text of the law posted':/^ER/.test(e)?'Final version sent to the governor':/^E/.test(e)?'Text updated with approved changes':/^[HS]\d/.test(e)?`${e[0]==='H'?'House':'Senate'} rewrote the text`:'New version of the text'};
@@ -279,11 +279,11 @@ function draw(){
  const total=TOPICS.map((_,i)=>bills.filter(b=>b.tp.includes(i)).length); /* fixed order, so topics stay put between tabs */
  const cnt=TOPICS.map((_,i)=>pool.filter(b=>b.tp.includes(i)).length);
  $('topics').innerHTML=[[-1,'All topics',pool.length]].concat(TOPICS.map((t,i)=>[i,t[0],cnt[i]]).filter(t=>t[2]||t[0]===S.topic||!S.q&&S.show!=='saved').sort((a,b)=>total[b[0]]-total[a[0]])).map(([i,t,c])=>`<button data-t="${i}" aria-pressed="${S.topic===i}"><span>${t}</span><b>${c}</b></button>`).join('');
- $('count').textContent=`${list.length} ${list.length===1?'result':'results'}${S.topic<0?'':' in '+TOPICS[S.topic][0].toLowerCase()}${fresh?` from the last ${DAYS} days`:''}`;
+ $('count').textContent=`${list.length} ${list.length===1?'result':'results'}${S.topic<0?'':' in '+TOPICS[S.topic][0].toLowerCase()}${fresh?' since yesterday':''}`;
  $('pick').innerHTML=S.who?`<button id="nowho">Only ${esc(byId[S.who]?.name||S.who)} &times;</button>`:'';
- let shown='';$('list').innerHTML=list.slice(0,n).map(b=>{const w=fresh&&news(b),h=grp&&dayName(w.d),top=h&&h!==shown?`<li class="day">${shown=h}</li>`:'';return`${top}<li><button class="open" data-id="${esc(b.id)}"><span class="pic">${icon(b)}${isHot(b)?`<span class="hot" role="img" aria-label="New in the last two days" title="New in the last two days">${FIRE}</span>`:''}</span><span class="post"><span class="by"><b>${esc(nice(b.id))}</b>${badge(b)}<span>${short(fresh?w.d:b.when)}</span></span>${fresh?`<span class="chg">${esc(w.t)}</span>`:''}<strong>${esc(b.head)}</strong>${b.pl||b.does[0]||b.rest?`<em>${esc(b.pl||b.does[0]||b.rest)}</em>`:''}<small>${b.title} ${esc(b.full)}${b.party?', '+b.party:''}</small></span></button>${star(b)}</li>`}).join('');
+ let shown='';$('list').innerHTML=list.slice(0,n).map(b=>{const w=fresh&&news(b),h=grp&&dayName(w.d),top=h&&h!==shown?`<li class="day">${shown=h}</li>`:'';return`${top}<li><button class="open" data-id="${esc(b.id)}"><span class="pic">${icon(b)}${isHot(b)?`<span class="hot" role="img" aria-label="New since yesterday" title="New since yesterday">${FIRE}</span>`:''}</span><span class="post"><span class="by"><b>${esc(nice(b.id))}</b>${badge(b)}<span>${short(fresh?w.d:b.when)}</span></span>${fresh?`<span class="chg">${esc(w.t)}</span>`:''}<strong>${esc(b.head)}</strong>${b.pl||b.does[0]||b.rest?`<em>${esc(b.pl||b.does[0]||b.rest)}</em>`:''}<small>${b.title} ${esc(b.full)}${b.party?', '+b.party:''}</small></span></button>${star(b)}</li>`}).join('');
  $('more').hidden=list.length<=n;$('more').textContent=`Show ${Math.min(40,list.length-n)} more`;
- $('none').hidden=!!list.length;$('noneh').textContent=fresh&&!S.q&&S.topic<0?`Nothing here from the last ${DAYS} days`:S.show==='saved'&&!saved.size?'No saved bills yet':'No bills match';$('nonep').textContent=S.show==='saved'&&!saved.size?'Tap the bookmark next to a bill to keep it here.':'Try a shorter word, or look in All.';$('sort').value=S.sort}
+ $('none').hidden=!!list.length;$('noneh').textContent=fresh&&!S.q&&S.topic<0?'Nothing new since yesterday':S.show==='saved'&&!saved.size?'No saved bills yet':'No bills match';$('nonep').textContent=S.show==='saved'&&!saved.size?'Tap the bookmark next to a bill to keep it here.':'Try a shorter word, or look in All.';$('sort').value=S.sort}
 
 const STOP=new Set('and the of for to in on by from with certain virginia act state established report department commonwealth penalty civil penalties local public requirements program fund'.split(' '));
 const keys=b=>new Set(b.raw.toLowerCase().match(/[a-z]{3,}/g)?.filter(w=>!STOP.has(w)).map(w=>w.replace(/s$/,''))||[]);
